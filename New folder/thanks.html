@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>User Feedback</title>
+</head>
+<body>
+  <script>
+    const jsonText = '{"name":"Alex","email":"alex@example.com","feedback":"Thank you for your help!"}';
+
+    const checkFeedback = () => {
+      try {
+        const obj = JSON.parse(jsonText);
+        if (/thank/i.test(obj.feedback)) {
+          console.log("Positive feedback received");
+        } else {
+          console.log("Feedback noted");
+        }
+      } catch (error) {
+        console.error("Invalid JSON");
+      }
+    };
+
+    checkFeedback();
+  </script>
+</body>
+</html>
